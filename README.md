@@ -1,17 +1,53 @@
-# weather_app
+# Weather App
 
-A new Flutter project.
+A Flutter weather app that displays current conditions and an hourly forecast for a selected city.
 
-## Getting Started
+## Features
 
-This project is a starting point for a Flutter application.
+- Search for a city and choose from matching locations.
+- View temperature, feels-like temperature, humidity, wind speed, and conditions.
+- Browse weather for the previous 12 hours, the current hour, and the next 12 hours.
+- See animated weather illustrations for sunny, cloudy, rainy, foggy, windy, snowy, and nighttime conditions.
+- Retry after network or API errors.
 
-A few resources to get you started if this is your first Flutter project:
+## Data source
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Weather forecasts and city coordinates are provided by the [Open-Meteo Forecast API](https://open-meteo.com/en/docs) and [Geocoding API](https://open-meteo.com/en/docs/geocoding-api). An internet connection is required. No API key is configured by this app.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Requirements
+
+- Flutter SDK with Dart SDK `^3.14.0` (see `pubspec.yaml`).
+- A browser, emulator, or connected device supported by Flutter.
+
+## Run the app
+
+From the project directory:
+
+```shell
+flutter pub get
+flutter run
+```
+
+To run in Chrome:
+
+```shell
+flutter run -d chrome
+```
+
+To choose another device, list available devices with `flutter devices`, then use `flutter run -d <device-id>`.
+
+## Checks
+
+Run the widget tests and static analysis with:
+
+```shell
+flutter test
+flutter analyze
+```
+
+## Project layout
+
+- `lib/main.dart` — app setup, weather screen, and UI state.
+- `lib/services/weather_service.dart` — Open-Meteo requests and response parsing.
+- `lib/widgets/weather_animation.dart` — animated weather illustrations.
+- `test/widget_test.dart` — widget tests using mocked API responses.
